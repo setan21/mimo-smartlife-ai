@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiMo SmartLife AI - Personal Life Assistant</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">MiMo SmartLife</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="crypto">
+                    <span class="nav-icon">💰</span>
+                    <span>Crypto</span>
+                </a>
+                <a href="#" class="nav-item" data-section="news">
+                    <span class="nav-icon">📰</span>
+                    <span>News</span>
+                </a>
+                <a href="#" class="nav-item" data-section="chat">
+                    <span class="nav-icon">💬</span>
+                    <span>AI Chat</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="powered-by">
+                    <span>Powered by</span>
+                    <strong>Xiaomi MiMo</strong>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <header class="section-header">
+                    <h1>Dashboard</h1>
+                    <div class="header-actions">
+                        <span class="last-update" id="lastUpdate">Updated just now</span>
+                        <button class="btn-refresh" onclick="refreshAll()">🔄</button>
+                    </div>
+                </header>
+                
+                <div class="dashboard-grid">
+                    <!-- Portfolio Card -->
+                    <div class="card portfolio-card">
+                        <div class="card-header">
+                            <h3>💼 Portfolio Value</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="portfolio-value" id="portfolioValue">$15,234.56</div>
+                            <div class="portfolio-change positive" id="portfolioChange">+3.45% (24h)</div>
+                            <div class="portfolio-assets" id="portfolioAssets">
+                                <!-- Assets loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weather Card -->
+                    <div class="card weather-card">
+                        <div class="card-header">
+                            <h3>🌤️ Weather</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="weather-main" id="weatherMain">
+                                <span class="weather-temp">28°C</span>
+                                <span class="weather-desc">Partly Cloudy</span>
+                            </div>
+                            <div class="weather-details" id="weatherDetails">
+                                <div class="weather-item">
+                                    <span>Humidity</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="weather-item">
+                                    <span>Wind</span>
+                                    <span>5.2 m/s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Market Overview Card -->
+                    <div class="card market-card">
+                        <div class="card-header">
+                            <h3>📈 Market Overview</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="market-stats" id="marketStats">
+                                <!-- Market stats loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tasks Card -->
+                    <div class="card tasks-card">
+                        <div class="card-header">
+                            <h3>✅ Tasks</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="tasks-list" id="tasksList">
+                                <!-- Tasks loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Crypto Section -->
+            <section id="crypto" class="section">
+                <header class="section-header">
+                    <h1>Crypto Tracker</h1>
+                    <div class="header-actions">
+                        <button class="btn-refresh" onclick="loadCrypto()">🔄</button>
+                    </div>
+                </header>
+                
+                <div class="crypto-table-container">
+                    <table class="crypto-table" id="cryptoTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Coin</th>
+                                <th>Price</th>
+                                <th>24h</th>
+                                <th>7d</th>
+                                <th>Volume (24h)</th>
+                                <th>Market Cap</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cryptoTableBody">
+                            <!-- Crypto data loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- News Section -->
+            <section id="news" class="section">
+                <header class="section-header">
+                    <h1>News Feed</h1>
+                    <div class="header-actions">
+                        <select id="newsCategory" onchange="loadNews()">
+                            <option value="general">All</option>
+                            <option value="crypto">Crypto</option>
+                            <option value="tech">Tech</option>
+                            <option value="finance">Finance</option>
+                        </select>
+                    </div>
+                </header>
+                
+                <div class="news-grid" id="newsGrid">
+                    <!-- News articles loaded dynamically -->
+                </div>
+            </section>
+            
+            <!-- Chat Section -->
+            <section id="chat" class="section">
+                <header class="section-header">
+                    <h1>💬 AI Chat</h1>
+                    <div class="header-actions">
+                        <span class="ai-status">🟢 MiMo Online</span>
+                    </div>
+                </header>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-content">
+                                👋 Hi! I'm MiMo SmartLife AI, your personal assistant powered by Xiaomi MiMo model.
+                                <br><br>
+                                I can help you with:
+                                <br>• Crypto market analysis
+                                <br>• Personal finance insights
+                                <br>• Daily task management
+                                <br>• News summaries
+                                <br><br>
+                                How can I help you today?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask me anything..." onkeypress="handleKeyPress(event)">
+                        <button onclick="sendMessage()" class="btn-send">Send</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
